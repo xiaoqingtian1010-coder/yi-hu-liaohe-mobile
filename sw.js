@@ -1,6 +1,6 @@
-const version='liaohe-phone-3642328ae4da'
+const version='liaohe-phone-bd7df78f223c'
 const root=new URL('./',self.location.href).href
-const release=root+'?v=92'
+const release=root+'?v=93'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(version)
   const doc=await fetch(release,{cache:'force-cache'})
@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||!req.url.startsWith(root)||req.headers.has('range'))return
  const rel=u.pathname.slice(new URL(root).pathname.length)
  const home=rel===''||rel==='index.html'
- if(!home&&!/^(art|palm)\//.test(rel))return
+ if(!home&&!/^art\//.test(rel))return
  event.respondWith((async()=>{
    const key=home?root:req
    let cache,saved

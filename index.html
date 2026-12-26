@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="phone">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="9.2">
+<meta name="application-version" content="9.3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1e0f09">
 <meta name="referrer" content="no-referrer">
@@ -32,18 +32,12 @@ button svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1
 #inputBar button[aria-pressed=true]{color:#2c190c;background:linear-gradient(120deg,#f5d9a4,#dbb370);box-shadow:inset 0 0 0 1px #fff2b269}
 [data-scene=story] #inputBar,[data-scene=return] #inputBar,[data-scene=return] #utilities,[data-scene=return] #calibrate,[data-scene=story] #calibrate{display:none}
 #statusNote{position:absolute;top:4.4%;left:50%;transform:translateX(-50%);font-size:1.32cqw;line-height:1.48;text-align:center;color:#fff2ce;background:#24160df2;padding:.55em 1.1em;border:1px solid #ebbf7466;border-radius:1.5em;max-width:55%;width:max-content;pointer-events:none}
-#preview{position:absolute;left:2.1%;top:3%;width:11%;border-radius:.75cqw;overflow:hidden;outline:1px solid #e5be80aa;pointer-events:none;background:#24150d}
-#preview video{display:block;width:100%;max-height:8.6cqw;object-fit:contain;transform:scaleX(-1)}
-#preview i{position:absolute;border:2px solid ivory;background:#f7bb43;box-shadow:0 0 9px #ffdf88;border-radius:100%;width:1.06cqw;aspect-ratio:1;transform:translate(-50%,-50%)}
 #calibrate{position:absolute;left:4%;background:#28160caa;font-size:3.5cqw;top:max(4%,env(safe-area-inset-top));height:10cqw;padding:0 1em;border-radius:3em;border:1px solid #c7904a88}
 .phone #utilities{right:4%;font-size:4.2cqw;top:max(3%,env(safe-area-inset-top));padding:0}
 .phone #utilities button{min-width:11cqw;min-height:11cqw;padding:0 .6em}
 .phone #utilities span{display:none}
-.phone #inputBar{left:50%;transform:translateX(-50%);right:auto;bottom:max(2.7%,env(safe-area-inset-bottom));font-size:3.85cqw;gap:0;padding:.25em}
-.phone #inputBar button{height:max(2.9em,40px);padding:0 .92em}
-.phone #preview{width:20%;left:4%;top:max(3%,env(safe-area-inset-top));border-radius:1.8cqw}
-.phone #preview video{max-height:20cqw}
-.phone #preview i{width:2.4cqw}
+.phone #inputBar{left:50%;transform:translateX(-50%);right:auto;bottom:max(2.7%,env(safe-area-inset-bottom));font-size:3.85cqw;gap:0;padding:.25em;width:66%;justify-content:center}
+.phone #inputBar button{height:max(2.9em,40px);flex:1 1 0;min-width:0;padding:0 .3em;justify-content:center}
 .phone #statusNote{top:14%;font-size:3.8cqw;max-width:85%}
 .phone [data-scene=intro] #statusNote{top:auto;bottom:13.2%}
 #load{display:grid;position:absolute;inset:0;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#432515,#1b0f08);gap:1.3em;font-size:1.55cqw;letter-spacing:.18em}
@@ -52,6 +46,7 @@ button svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1
 @keyframes shine{from{opacity:.3;transform:scaleX(.35)}to{opacity:1;transform:scaleX(1)}}
 .phone #load{font-size:4cqw}
 .sr{position:absolute;overflow:hidden;width:1px;height:1px;clip:rect(0,0,0,0);pointer-events:none}
+
 /* Keep controls usable on browsers without container-relative units. */
 @supports not (width:1cqw){
   .phone main{max-width:65vh}
@@ -61,21 +56,12 @@ button svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1
   #calibrate{font-size:3.6vw;min-height:36px;top:3%}
   #load{font-size:4.3vw}
 }
-#preview{height:auto;padding:0;border-radius:10px;background:#25170f;pointer-events:auto;text-align:center;overflow:hidden;color:#ffedc5;z-index:1;cursor:pointer}
-.phone #preview{width:21%;top:max(1.7%,env(safe-area-inset-top));left:3.3%;max-width:134px}
-.phone #preview video{width:100%;height:19vw;max-height:min(12vh,127px);object-fit:contain;background:#241909}
-#preview span{display:block;letter-spacing:.02em;font-family:system-ui,sans-serif;font-size:clamp(9px,2.52vw,14px);line-height:1.75;background:#342117;color:#f5dbad;white-space:nowrap}
-.phone #preview i{width:10px;height:10px}
-#preview[data-state=track] span{background:#214633;color:#f0f8c2}
-#preview[data-state=track]{outline-color:#abd196}
-#preview:after{content:'⇄';position:absolute;top:1px;right:1px;color:#fff3dd;background:#241602a6;font:14px/1.25 sans-serif;width:19px;height:18px;border-radius:6px;pointer-events:none}
 .phone #statusNote{max-width:80%;top:17%;font-size:clamp(13px,3.5vw,20px)}
 #loadNote{line-height:1.7;padding:0 20px}
 </style></head>
 <body><main id="frame" data-scene="intro">
 <canvas id="stage" tabindex="0" role="button" aria-label="一壶辽河，点按开始"></canvas>
 <div id="load" role="status"><strong>一壶辽河</strong><i></i><span id="loadNote">正在展开画卷</span></div>
-<div id="preview" title="切换前后镜头" role="button" aria-label="切换前后镜头" hidden><video autoplay muted playsinline webkit-playsinline x5-playsinline></video><i hidden></i><span aria-live="polite"></span></div>
 <div id="statusNote" role="status" hidden></div>
 <div id="utilities" hidden>
 <button id="home" aria-label="回到首页" title="回到首页"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 9v11h12V9m-8 11v-6h4v6"/></svg><span>首页</span></button>
@@ -83,9 +69,8 @@ button svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1
 <button id="full" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>全屏</span></button>
 </div>
 <nav id="inputBar" aria-label="选择操作方式" hidden>
-<button id="finger" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 1 1 9 0M10 14V8a1.6 1.6 0 0 1 3.2 0v4l3.8.6q3 .7 2 4L18 21H9l-4.2-5.5q-.8-2.5 2-2l3.2 2Z"/></svg><span>触控</span></button>
+<button id="finger" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 1 1 9 0M10 14V8a1.6 1.6 0 0 1 3.2 0v4l3.8.6q3 .7 2 4L18 21H9l-4.2-5.5q-.8-2.5 2-2l3.2 2Z"/></svg><span>触屏</span></button>
 <button id="sense" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(-19 12 12)"/><path d="M3 15Q0 9 4 5m-3 1 3-1 .4 3M21 8q3 6-1 10m3-1-3 1-.5-3"/></svg>陀螺仪</button>
-<button id="cam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l1-3h8l1 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>摄像头手势</button>
 </nav>
 <button id="calibrate" hidden>重新校准</button>
 <div id="announce" class="sr" aria-live="polite"></div>
@@ -335,232 +320,19 @@ function makeTilt(onMove, onState) {
 }
 
 ;
-// One palm is sufficient for controlling this work. Letterbox and map back to the entire mirrored preview.
-function palmBackend(){
- let api,frame,scores,boxes
- async function init(code,weights){
-   const {instance}=await WebAssembly.instantiate(code)
-   api=instance.exports
-   if(weights.byteLength!==1122240)throw Error('weights')
-   new Uint8Array(api.memory.buffer,api.params(),weights.byteLength).set(weights);api.init()
-   frame=new Float32Array(api.memory.buffer,api.input(),192*192*3)
-   scores=new Float32Array(api.memory.buffer,api.scores(),2016)
-   boxes=new Float32Array(api.memory.buffer,api.boxes(),2016*18)
- }
- function infer({rgba,w,h}){
-   const lx=(192-w)*.5,ly=(192-h)*.5
-   let sum=0
-   for(let y=ly|0;y<192-ly;y+=4)for(let x=lx|0;x<192-lx;x+=4)sum+=rgba[(y*192+x)*4+1]
-   const light=sum*16/(w*h),gain=light<73?Math.min(2.4,85/(light+2)):1
-   for(let i=0,j=0;i<rgba.length;i+=4){
-    frame[j++]=Math.min(1,rgba[i]*gain/255)
-    frame[j++]=Math.min(1,rgba[i+1]*gain/255)
-    frame[j++]=Math.min(1,rgba[i+2]*gain/255)
-   }
-   api.run()
-   const candidates=[]
-   for(let i=0;i<2016;i++){
-     if(scores[i]<-1.1)continue
-     const k=i*18,s=i<1152?8:16,n=i<1152?i>>1:Math.floor((i-1152)/6),side=192/s
-     const x=boxes[k]+(n%side+.5)*s,y=boxes[k+1]+(Math.floor(n/side)+.5)*s
-     const size=boxes[k+2]
-     if(size<9||size>180||x<lx||y<ly||x>192-lx||y>192-ly)continue
-     candidates.push({p:1/(1+Math.exp(-scores[i])),x,y,size})
-   }
-   if(!candidates.length)return {light,p:0}
-   const best=candidates.reduce((a,b)=>a.p>b.p?a:b)
-   let x=0,y=0,z=0
-   for(const b of candidates)if(Math.hypot(best.x-b.x,best.y-b.y)<best.size*.42){
-     let a=b.p*b.p;x+=b.x*a;y+=b.y*a;z+=a
-   }
-   return {light,p:best.p,x:(x/z-lx)/w,y:(y/z-ly)/h,size:best.size/Math.min(w,h)}
- }
- return {init,infer}
-}
-function cameraThread(){
- const api=palmBackend()
- self.onmessage=async ({data})=>{
-  try{
-    if(data.code){await api.init(data.code,data.weights);postMessage('ready')}
-    else postMessage(api.infer(data))
-  }catch(e){postMessage({error:true})}
- }
-}
-let palmWeights=null,modelCode=null
-function beforeLimit(job,ms,tag){
- let timer
- return Promise.race([job,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(tag)),ms)})]).finally(()=>clearTimeout(timer))
-}
-async function loadBytes(name,ms){
- if(embedded)return unpack(PACKED[name])
- let last
- for(let i=0;i<2;i++){
-  const ac=window.AbortController?new AbortController():null
-  try{
-    const response=await beforeLimit(fetch(asset(name),{cache:i?'reload':'default',priority:'high',signal:ac?.signal}).then(r=>{
-       if(!r.ok)throw Error('HTTP '+r.status)
-       return r.arrayBuffer()
-    }),ms,'network')
-    const v=new Uint8Array(response)
-    if(name.endsWith('.wasm')?v[0]!==0||v[1]!==97:v.length!==1122240)throw Error('data')
-    return v
-  }catch(e){last=e;ac?.abort()}
- }
- throw last
-}
-function preloadPalm(){
- if(!window.WebAssembly)return Promise.reject(Error('wasm'))
- if(!modelCode)modelCode=loadBytes('palm/fast.wasm',6500).then(a=>{
-   if(WebAssembly.validate(a))return a
-   return loadBytes('palm/base.wasm',6500)
- }).catch(()=>loadBytes('palm/base.wasm',6500)).catch(e=>{modelCode=null;throw e})
- if(!palmWeights)palmWeights=loadBytes('palm/palm.q8',13000).catch(e=>{palmWeights=null;throw e})
- return Promise.all([modelCode,palmWeights])
-}
-async function newDetector(){
- const [code,weights]=await preloadPalm()
- let worker,address
- try{
-   address=URL.createObjectURL(new Blob([palmBackend.toString(),'\n(',cameraThread.toString(),')()'],{type:'text/javascript'}))
-   worker=new Worker(address)
-   function send(data,transfer){
-     return new Promise((resolve,reject)=>{
-       worker.onmessage=m=>m.data?.error?reject(Error('worker')):resolve(m.data)
-       worker.onerror=e=>{e.preventDefault();reject(Error('worker'))}
-       worker.postMessage(data,transfer||[])
-     })
-   }
-   await beforeLimit(send({code,weights}),4000,'worker')
-   return {read:f=>send(f,[f.rgba.buffer]),stop:()=>worker.terminate()}
- }catch{
-   worker?.terminate()
-   const e=palmBackend();await e.init(code,weights)
-   return {read:async f=>e.infer(f),stop:()=>{}}
- }finally{if(address)URL.revokeObjectURL(address)}
-}
-function makeHands(box,onMove,onState){
- const video=box.querySelector('video'),mark=box.querySelector('i'),label=box.querySelector('span')
- const thumb=document.createElement('canvas');thumb.width=thumb.height=192
- const ctx=thumb.getContext('2d',{willReadFrequently:true,alpha:false})
- let active=false,tracked=false,stream,model,timer,id=0,phase='',lost=0,fx=.5,fy=.5,since=0,hits=0,side='user',back=false
- function state(key,msg){
-   if(key===phase&&label.textContent===msg)return
-   phase=key;label.textContent=msg;box.dataset.state=key;onState(key,msg)
- }
- function clear(){
-   tracked=false;lost=0;hits=0;mark.hidden=true;since=0;onMove(0,0,false,false)
- }
- function stop(){
-   id++;active=false;clearTimeout(timer);model?.stop();model=null
-   if(stream){for(const tr of stream.getTracks()){tr.onended=null;tr.stop()}stream=null}
-   video.pause();video.srcObject=null;box.hidden=true;phase='';clear()
- }
- function fail(s){stop();state('error',s)}
- function apply(d,now,w,h){
-   if(d.p<(tracked?.36:.5)){
-     hits=0;if(!lost)lost=now
-     if(tracked&&now-lost<290)return
-     clear();state('seek',d.light<39?'移到亮处':'请伸出手掌')
-     return
-   }
-   const x=back?d.x:1-d.x,y=d.y
-   if(!tracked){
-    if(!hits||Math.hypot(x-fx,y-fy)>.23){since=now;fx=x;fy=y;hits=1;return}
-    hits++;tracked=true
-   }
-   const jump=now-lost>280&&lost>0||Math.hypot(x-fx,y-fy)>.65
-   if(jump){fx=x;fy=y;onMove(0,0,false,false);since=now}
-   lost=0
-   fx+=.61*(x-fx);fy+=.61*(y-fy)
-   const scale=Math.min(box.clientWidth/w,video.clientHeight/h)
-   mark.style.left=box.clientWidth*.5+(fx-.5)*w*scale+'px'
-   mark.style.top=video.clientHeight*.5+(fy-.5)*h*scale+'px'
-   mark.hidden=false;state('track','已识别手掌')
-   onMove((fx-.5)*4.25,(fy-.5)*4.25,true,now-since>470)
- }
- async function start(facing='user'){
-   stop();side=facing
-   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)return fail('当前浏览器无法调用摄像头，请用 Safari 或 Chrome 打开 HTTPS 网址')
-   if(!window.WebAssembly)return fail('当前浏览器不支持手势识别，请用系统浏览器打开')
-   const mine=id
-   active=true;state('ask','请允许使用摄像头')
-   const still=()=>mine===id
-   const close=s=>s.getTracks().forEach(t=>t.stop())
-   try{
-     const request=v=>navigator.mediaDevices.getUserMedia({video:v,audio:false})
-     const get=request({facingMode:{ideal:facing},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}).catch(err=>{
-       if(!still()||!['OverconstrainedError','NotFoundError','TypeError'].includes(err.name))throw err
-       return request(true)
-     })
-     get.then(s=>{if(!still())close(s)},()=>{})
-     const pending=newDetector().then(v=>{if(!still())v.stop();else model=v;return true},()=>false)
-     const media=await beforeLimit(get,24000,'permission')
-     if(document.hidden&&still()){
-       for(let i=0;i<20&&still()&&document.hidden;i++)await new Promise(r=>setTimeout(r,100))
-       if(document.hidden&&still()){close(media);fail('请在前台开启相机');return}
-     }
-     if(!still()){close(media);return}
-     stream=media
-     const tr=media.getVideoTracks()[0]
-     tr.onended=()=>{if(still())fail('摄像头连接已断开，点按手势重试')}
-     back=(tr.getSettings?.().facingMode||facing)==='environment'
-     video.style.transform=back?'none':'scaleX(-1)'
-     box.hidden=false;video.muted=true;video.playsInline=true;video.autoplay=true;video.srcObject=media
-     state('loading','正在准备识别')
-     await beforeLimit(Promise.resolve(video.play()),6000,'play')
-     if(!still())return
-     if(!await pending){if(still())fail('识别文件载入失败，请检查网络后再点摄像头手势');return}
-     if(!still())return
-     state('seek','请伸出手掌')
-     let darkSince=0,noFrame=performance.now(),fails=0
-     async function scan(){
-       if(!still())return
-       const at=performance.now()
-       try{
-         if(video.paused&&!document.hidden)video.play()?.catch(()=>{})
-         const width=video.videoWidth,height=video.videoHeight
-         if(width&&height&&video.readyState>=2&&!video.paused){
-           noFrame=at
-           const scale=192/Math.max(width,height),w=Math.round(width*scale),h=Math.round(height*scale)
-           ctx.fillStyle='#000';ctx.fillRect(0,0,192,192)
-           ctx.drawImage(video,(192-w)/2,(192-h)/2,w,h)
-           const rgba=ctx.getImageData(0,0,192,192).data
-           const res=await beforeLimit(model.read({rgba,w,h}),3000,'inference')
-           if(!still())return
-           apply(res,performance.now(),w,h)
-           if(res.light<2){
-            if(!darkSince)darkSince=at
-            if(at-darkSince>4000)state('seek','点此切换镜头')
-           }else darkSince=0
-           fails=0
-         }else if(at-noFrame>5000){fail('未收到相机画面，请用系统浏览器重试');return}
-       }catch{
-          if(!still())return
-          if(++fails>2){fail('摄像头识别暂停，点按手势重试');return}
-       }
-       if(still())timer=setTimeout(scan,Math.max(12,85-(performance.now()-at)))
-     }
-     scan()
-   }catch(e){
-     if(still())fail(({NotAllowedError:'请在浏览器中允许相机访问。微信内无法授权时，请用系统浏览器打开',NotFoundError:'未找到摄像头',NotReadableError:'摄像头被占用，请关闭其他相机应用再试'})[e.name]||'相机未启动，请用系统浏览器打开并允许相机访问')
-   }
- }
- box.onclick=()=>{if(active)start(side==='user'?'environment':'user')}
- return {start,stop,get tracked(){return tracked},get active(){return active},get state(){return phase}}
-};
 'use strict'
 // All cutting masks share the original illustration's 830-unit drawing grid.
 const tones=['#ffcd86','#b4e2c4','#ffdaa0']
 const facts=[
- {title:'分体模压',verb:'压制',axis:'y',taps:3,units:['鱼身','鱼尾','莲座'],note:'把泥片分别压入模具，脱模后得到鱼身、鱼尾和莲座。'},
- {title:'涂抹泥浆',verb:'抹浆',axis:'x',taps:4,note:'在部件的接合处抹上泥浆，让两块湿坯贴得更牢。'},
- {title:'镶接组拼',verb:'合拢',axis:'x',taps:3,units:['接龙首','合鱼尾','落莲座'],note:'对准接缝，接好龙首和鱼尾，再把弯起的壶身安在莲座上。'},
- {title:'模印鱼鳞',verb:'印鳞',axis:'y',taps:4,note:'趁泥坯还软，在鱼腹上逐段压印，让鳞片一层叠着一层。'},
- {title:'刻划尾纹',verb:'刻纹',axis:'x',taps:4,note:'顺着鱼尾的弧度刻出纹路，让尾鳍看起来像翻起的浪。'},
- {title:'贴塑附件',verb:'贴合',axis:'y',taps:3,units:['贴翼','压实翼根','嵌宝珠'],note:'把翼片贴在肩侧，压实接缝，再让龙口衔住一颗泥珠。'},
- {title:'晾干素烧',verb:'添柴',axis:'y',taps:4,units:['晾干','第一次入窑','素烧','出窑'],note:'泥坯晾干后第一次入窑。素烧使胎体坚固，出窑后微微泛红。'},
- {title:'打底施釉',verb:'涂施',axis:'x',taps:8,units:['化妆土','黄釉','绿釉','白釉'],note:'先用细白的化妆土打底，再分区涂上黄、绿、白三色釉。'},
- {title:'低温釉烧',verb:'送火',axis:'y',taps:4,units:['再次入窑','低温釉烧','釉色交融','冷却出窑'],note:'第二次入窑，温度比素烧低。釉料熔融交汇，冷却后留下光泽。'}
+ {title:'分体模压',units:['鱼身','鱼尾','莲座'],note:'把泥片分别压入模具，脱模后得到鱼身、鱼尾和莲座。'},
+ {title:'涂抹泥浆',note:'在部件的接合处抹上泥浆，让两块湿坯贴得更牢。'},
+ {title:'镶接组拼',units:['接龙首','合鱼尾','落莲座'],note:'对准接缝，接好龙首和鱼尾，再把弯起的壶身安在莲座上。'},
+ {title:'模印鱼鳞',note:'趁泥坯还软，在鱼腹上逐段压印，让鳞片一层叠着一层。'},
+ {title:'刻划尾纹',note:'顺着鱼尾的弧度刻出纹路，让尾鳍看起来像翻起的浪。'},
+ {title:'贴塑附件',units:['贴翼','压实翼根','嵌宝珠'],note:'把翼片贴在肩侧，压实接缝，再让龙口衔住一颗泥珠。'},
+ {title:'晾干素烧',units:['晾干','第一次入窑','素烧','出窑'],note:'泥坯晾干后第一次入窑。素烧使胎体坚固，出窑后微微泛红。'},
+ {title:'打底施釉',units:['化妆土','黄釉','绿釉','白釉'],note:'先用细白的化妆土打底，再分区涂上黄、绿、白三色釉。'},
+ {title:'低温釉烧',units:['再次入窑','低温釉烧','釉色交融','冷却出窑'],note:'第二次入窑，温度比素烧低。釉料熔融交汇，冷却后留下光泽。'}
 ]
 const story=[
  {name:'泥中生形',short:'制坯',lines:['我曾是辽河岸边的一捧泥。','陶工把我分成几片，压进不同的模子。','一抹泥浆，龙首、鱼身与莲座便合在了一起。']},
@@ -713,16 +485,17 @@ function furnace(p,second){
 }
 // Four successive cuts follow the curve of the fin. The blade and the
 // boundary between smooth and carved clay use the same spline.
-function carveTail(a,p,on){
-  const draw=src=>c.drawImage(src,362.4,22.2,195,156,-187,-143,371,297)
-  draw(a.tail)
-  const n=Math.min(3,Math.floor(4*p)),v=4*p-n
-  const at=(q,i)=>{
+function finPoint(q,i){
     const j=1-q,s=i/4
     const x=(-103+s*137)*j*j*j+3*(-272+s*297)*q*j*j+
         3*(22+s*175)*q*q*j+(76+s*79)*q*q*q
     return [x,149-280*q]
   }
+function carveTail(a,p,on){
+  const draw=src=>c.drawImage(src,362.4,22.2,195,156,-187,-143,371,297)
+  draw(a.tail)
+  const n=Math.min(3,Math.floor(4*p)),v=4*p-n
+  const at=finPoint
   const clip=(i,to)=>{
     c.save();c.beginPath();c.moveTo(-205,157)
     for(let j=0;j<=56;j++){
@@ -760,8 +533,8 @@ function panelArt(id,p,active){
         c.beginPath();c.ellipse(x,y,28-5*r,14+4*r,0,-Math.PI/2,Math.PI*2*(p*3-i)-Math.PI/2)
         c.strokeStyle='#ffdf8f';c.lineWidth=3;c.stroke()
      }
-     if(!done&&active&&i===Math.floor(p*3)){
-       const s=24+5*cos(t*4)
+     if(!done&&active&&i===Math.floor(p*3)&&mode!=='work'){
+       const s=25+3*cos(t*4)
        glow(x,y,45,'#ffd17f9c');c.beginPath();c.ellipse(x,y,s,s*.48,0,0,7);c.strokeStyle='#ffedb5';c.lineWidth=1.6;c.stroke()
      }
      if(done)line([[x-9,y],[x-3,y+5],[x+9,y-6]],'#fff1c3',2.2)
@@ -789,8 +562,8 @@ function panelArt(id,p,active){
      }
      if(active&&v<1&&(v>0||(u<1)===(x<0)))brush(x,y,-1.08,'#ce8a4e')
    }
-   mark([[-118,-4],[-106,-15],[-93,-16],[-78,-14],[-62,-18],[-49,-27]],cl(u))
-   mark([[78,-48],[86,-54],[98,-59],[111,-61],[121,-60]],cl(u-1))
+   mark(seams[0],cl(u))
+   mark(seams[1],cl(u-1))
    break
  }
  case 2:{
@@ -811,7 +584,7 @@ function panelArt(id,p,active){
    c.lineTo(-200,155);c.closePath();c.clip()
    c.drawImage(a.scaled,159,198,282.6,213.6,-195,-149,390,298);c.restore()
    if(p<1&&active){
-      const x=cl(X,-150,145),y=15-48*sin(p*3.14)-r*10
+      const x=cl(X,-150,145),y=15-48*sin(p*3.14)+r*18
       glow(x,y,50,'#ffdc9680')
       oval(x,y,22,15,'#4f281c55')
       local(x,y,1,-.28,()=>{
@@ -827,7 +600,7 @@ function panelArt(id,p,active){
  }
  case 5:{
    sheet(a.scaled,0,0,w)
-   const u=1-ease(p*2.3),v=1-ease(p*3-2)
+   const u=1-ease(p*3),v=1-ease(p*3-2)
    const set=sin(Math.PI*cl(p*3-1))
    sheet(a.wing,24*u,-62*u+6*set,w)
    if(set>0)glow(-31,3,49,'rgba(254,214,153,'+set*.76+')')
@@ -849,7 +622,7 @@ function panelArt(id,p,active){
        c.beginPath();c.ellipse(x,y-2,16.5,10,0,0,tau);c.lineWidth=1.5;c.strokeStyle='#fff2ce';c.stroke()
      }
    }
-   if(active&&p<1){
+   if(active&&p<1&&mode!=='work'){
      const k=p*4%1,idx=Math.floor(p*4)
      brush(-128+258*k,22+46*sin(k*6.28),-1,['#ead6bb','#ecad46','#90bb6b','#fff4cd'][idx])
    }
@@ -937,6 +710,7 @@ function panel(k,on,p,id){
  fill.addColorStop(0,['#9e623b','#577057','#83412b'][group]);fill.addColorStop(1,['#371d10','#132821','#2a130b'][group])
  c.fillStyle=fill;c.fillRect(-195,-152,390,304)
  panelArt(id,p,on)
+ if(on&&mode==="work"&&id===idx()&&target<1)paintGuide()
  c.restore()
  round(-W/2,-H/2,W,H,5,null,on?color:'#dbb47a91',on?2:1)
  if(on){
@@ -999,8 +773,6 @@ function vessel(x,y,w){
  glow(x-w*.38,y-w*.076,w*.09,'rgba(255,221,141,'+(.17+.13*sin(2*t))+')')
 }
 function guide(){
- if(input==='hand'&&['ask','loading'].includes(desk.state))return desk.state==='ask'?'请允许摄像头访问':'正在准备识别，可先触控开卷'
- if(input==='hand')return desk.tracked?'保持手掌入镜，即将开卷':'掌心朝向镜头，稍停片刻'
  if(input==='tilt')return ready?'轻摆手机，即可开卷':'请自然握稳手机'
  return mobile?'轻触画面，走进陶坊':'点击画面，走进陶坊'
 }
@@ -1046,12 +818,8 @@ function intro(){
  }
 }
 function how(){
- const y=fact().axis==='y'
- if(input==='tilt')return ready?(y?'前后':'左右')+'轻摆手机，放稳即可暂停':'请握稳手机，等待校准'
- if(input==='hand'&&['ask','loading'].includes(desk.state))return '正在准备手势，仍可点按'
- if(input==='hand')return !desk.tracked?'请将手掌放入镜头':(y?'上下移动手掌':'左右挥动手掌')+'，停手即停'
- if(mobile)return (y?'上下':'左右')+'滑动或轻触画面'
- return '连续点击亮起的画幅，或'+(y?'上下':'左右')+'拖动'
+ if(input==='tilt'&&!ready)return '请握稳手机，等待校准'
+ return actionHint()
 }
 function progressLine(xs,y,r,accent){
  line([[xs[0],y],[xs[2],y]],'#d9be8666',1.6)
@@ -1077,21 +845,21 @@ function workshop(){
  night()
  if(group===1){c.fillStyle='#10332977';c.fillRect(0,0,W,H)}
  const accent=tones[group],i=idx(),complete=finish>=0
- const units=fact().units,detail=units&&progress<1?units[Math.floor(progress*units.length)]:fact().title
+ const units=fact().units,detail=units&&target<1?units[Math.floor((target+1e-6)*units.length)]:fact().title
  const title=['壹　制坯','贰　饰胎','叁　烧成'][group]
- const tip=complete?fact().title+'完成':how(),pct=Math.floor(progress*100)+'%'
+ const tip=(complete||target>=1)?fact().title+'完成':how(),pct=Math.round(progress*100)+'%'
  if(mobile){
    
    font(title,X,H*.105,50,accent,'center',true)
    font('第 '+(step+1)+' 步　'+detail+'　'+pct,X,H*.169,29,'#fff1ce')
-   const sc=Math.min(1.65,H*.405/298)
+   const sc=panelScale()
    local(X,H*.409,sc,0,()=>panel(step,true,progress,i))
    const xs=[134,360,586]
    progressLine(xs,H*.642,19,accent)
    xs.forEach((x,k)=>font(facts[3*group+k].title,x,H*.696,30,k===step?accent:k<step?'#dfc8a0':'#ba9a76'))
    const lines=splitPhrase(fact().note)
    lines.forEach((s,n)=>font(s,X,H*.755+n*39,28,'#ffedcd'))
-   font(tip,X,H*.854,28,accent)
+   font(tip,X,H*.854,Math.min(29,650/tip.length),accent)
  }else{
    font(title,X,59,44,accent,'center',true)
    font('第 '+(step+1)+' 步　'+detail+'　'+pct,X,110,22,'#ffebc7')
@@ -1107,7 +875,8 @@ function workshop(){
    if(progress>0)line([[480,666],[480+320*progress,666]],accent,2.6)
    circle(480+320*progress,666,3.8,accent)
  }
-};
+}
+;
 // Coordinates of the source paintings are expressed on a 1280 x 720 stage.
 const ramp=(x,b,e)=>ease((x-b)/(e-b))
 function cameraAt(cx,cy,zoom,portraitZoom,draw){
@@ -1359,6 +1128,290 @@ function homecoming(){
  shadow()
  font('一壶盛山河，一器藏千年',X,H*.88,mobile?38:34,'#fff0cd','center',true)
 };
+// All tools, hit areas and guides share the 370 by 298 illustration coordinates.
+const panelScale=()=>Math.min(1.65,H*.405/298)
+const toPanel=(x,y)=>[(x-X)/panelScale(),(y-H*.409)/panelScale()]
+const seams=[
+ [[-118,-4],[-106,-15],[-93,-16],[-78,-14],[-62,-18],[-49,-27]],
+ [[78,-48],[86,-54],[98,-59],[111,-61],[121,-60]]
+]
+const joins=[
+ [[-124,-60],[-78,-31]],[[126,-95],[95,-72]],[[0,126],[0,102]]
+]
+const pieces=[[[24,-94],[0,-32]],[[0,-4]], [[-148,9],[-121,-33]]]
+const cuts=Array.from({length:4},(_,i)=>Array.from({length:33},(_,j)=>finPoint(.06+.82*j/32,i+.49)))
+const sweep=Array.from({length:25},(_,j)=>[-107+214*j/24,104-43*Math.sin(Math.PI*j/24)])
+const reverseSweep=sweep.slice().reverse()
+const turnCenter=[0,-4]
+const phases=[3,2,3,4,4,3,4,4,1]
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+function alongPath(path,f){
+ if(path.length===1)return path[0]
+ const z=cl(f)*(path.length-1),i=Math.min(path.length-2,Math.floor(z)),a=path[i],b=path[i+1]
+ return [mix(a[0],b[0],z-i),mix(a[1],b[1],z-i)]
+}
+function task(){
+ const i=idx(),n=phases[i],k=Math.min(n-1,Math.floor(target*n+.000001)),v=cl(target*n-k)
+ const kind=['press','trace','join','stamp','cut',k===1?'press':'join','fan','turn','fire'][i]
+ let path
+ if(i===0)path=[[-100+93*k,44-7*cos(k*3)]]
+ if(i===1)path=seams[k]
+ if(i===2)path=joins[k]
+ if(i===3)path=[[cl(-195+390*k/n,-150,145),15-48*sin(k/n*3.14)]]
+ if(i===4)path=cuts[k]
+ if(i===5)path=pieces[k]
+ if(i===6)path=k%2?reverseSweep:sweep
+ if(i===7)path=[[-55+36*k,121]]
+ if(i===8)path=[[fireGoal(v),102]]
+ return {i,n,k,v,kind,path,at:alongPath(path,v)}
+}
+const fireGoal=p=>p<.25?56+40*ease(4*p):p<.5?96-40*ease((p-.25)*4):56*(1-ease((p-.5)*2))
+let tool
+function resetAction(){
+ tool={x:0,y:0,wait:input==='tilt',pause:0,note:'',until:0,dip:false,angle:null,arc:0,base:0,fire:0,sign:1}
+}
+function note(s){
+ tool.note=s;tool.until=t+1.3
+}
+function actionHint(){
+ const {i,k,v}=task(),tilting=input==='tilt',unit=fact().units?.[k]||''
+ if(tilting&&tool.wait)return '回到校准时的握姿，再继续'
+ if(t<tool.until)return tool.note
+ if(!tilting&&drag?.spent&&i!==6)return '松开手指，继续下一步'
+ if(i===0)return tilting?'轻倾并稳住手机，压出'+unit:'长按亮圈压出'+unit+'，完成后松手'
+ if(i===1)return tilting?'顺着箭头倾斜，沿接缝抹浆':'从光点起笔，沿接缝抹上泥浆'
+ if(i===2)return (tilting?'朝金圈倾斜手机，':'把光点拖进金圈，')+['接上龙首','合上鱼尾','托起莲座'][k]
+ if(i===3)return tilting?'让手机点头再回正，逐次印鳞':'依次轻点印章，压出鱼鳞'
+ if(i===4)return tilting?'跟随刀尖倾斜手机，顺弧刻纹':'从刀尖起笔，沿弧线刻出尾纹'
+ if(i===5)return (tilting?['向金圈倾斜，贴上双翼','轻倾并稳住，压实翼根','向金圈倾斜，嵌入宝珠']:['将双翼拖进金圈','长按翼根，压牢双翼','拖动宝珠，嵌入龙口'])[k]
+ if(i===6)return (tilting?'沿弧线往返摆腕，':'沿弧线来回扇风，')+['吹干泥坯','引火入窑','催旺窑火','收火出窑'][k]
+ if(i===7){
+   if(!tilting&&!tool.dip)return '轻点发光的小碟，蘸取'+unit
+   return (tilting?'手腕带手机绕小圈，':'沿光环画圈，')+(k?'涂上'+unit:'用白泥打底')
+ }
+ if(i===8)return (tilting?'微倾控火，让火苗跟住金圈':'按住火苗，跟着金圈缓缓移动')
+}
+function stepTo(u,f){
+ if(mode!=='work'||busy()||target===1||u.i!==idx()||!Number.isFinite(f))return
+ const done=f>=.993
+ const next=(u.k+(done?1:cl(f)))/u.n
+ if(next<=target)return
+ target=next;hitAt=t;tool.until=0
+ if(!done)return
+ const last=u.k+1===u.n
+ if(!last){
+   if(drag&&u.kind!=='fan')drag.spent=true
+   tool.dip=false;tool.angle=null;tool.arc=tool.base=0
+   tool.wait=input==='tilt'&&['press','stamp','turn','cut','trace','join'].includes(u.kind)
+   tool.pause=t+(u.kind==='fan'?.055:.16)
+   $('announce').textContent=fact().title+'。'+actionHint()
+ }
+}
+function heading(u){
+ const b=alongPath(u.path,Math.min(1,u.v+(u.i===4?.17:.35)))
+ const d=dist(b,u.at)||1
+ return [(b[0]-u.at[0])/d,(b[1]-u.at[1])/d]
+}
+// Count the signed angular travel. An out-and-back stroke cannot fill a coat.
+function turn(u,x,y,minRadius){
+ const radius=Math.hypot(x,y)
+ if(radius<minRadius||(minRadius>1&&radius>168)){tool.angle=null;return}
+ const a=Math.atan2(y,x),prev=tool.angle
+ tool.angle=a
+ if(prev===null){tool.base=u.v;tool.arc=0;return}
+ const delta=Math.atan2(sin(a-prev),cos(a-prev))
+ if(Math.abs(delta)>1.3)return
+ tool.arc+=delta
+ if(Math.abs(tool.arc)>.03)tool.sign=Math.sign(tool.arc)
+ stepTo(u,tool.base+Math.abs(tool.arc)/(tau*.84))
+}
+function fingerStart(pt){
+ const u=task(),{kind,at,i,k,v}=u
+ const miss=dist(pt,at)
+ drag.where=pt;drag.last=pt;drag.spent=false
+ if(t<tool.pause&&kind!=='stamp'&&kind!=='fan'){drag.spent=true;return}
+ if(kind==='turn'){
+   tool.angle=null
+   if(!tool.dip){
+     if(miss>39){note('先点下方发光的小碟蘸色');return}
+     tool.dip=true;tool.until=0
+   }
+   drag.ok=true
+   turn(u,pt[0],pt[1]+4,34);return
+ }
+ if(kind==='fire'){
+   if(pt[1]<32){note('从窑口下方的火苗开始');return}
+   drag.ok=true;tool.fire=cl(pt[0],-134,134);return
+ }
+ const rad=kind==='stamp'?53:kind==='cut'?55:kind==='fan'?70:kind==='press'?53:48
+ if(miss>rad){note(kind==='stamp'?'轻点画中的印章':'从发光的位置开始');return}
+ tool.until=0;drag.ok=true;drag.offset=[pt[0]-at[0],pt[1]-at[1]]
+ if(kind==='stamp')stepTo(u,1)
+}
+function fingerMove(pt){
+ if(!drag.ok||drag.spent||target===1)return
+ const u=task(),{kind,at,i,v,path}=u
+ const prev=drag.where
+ drag.where=pt
+ if(kind==='fire'){tool.fire=cl(pt[0],-134,134);return}
+ if(kind==='turn'){turn(u,pt[0],pt[1]+4,34);return}
+ if(kind==='press'||kind==='stamp')return
+ // Keep the original grab offset so a fingertip can sit beside the nib.
+ const dx=pt[0]-prev[0],dy=pt[1]-prev[1]
+ if(Math.hypot(dx,dy)<.18)return
+ const [hx,hy]=heading(u)
+ if(dx*hx+dy*hy<.04)return
+ const p=[pt[0]-drag.offset[0],pt[1]-drag.offset[1]]
+ const width=kind==='join'?34:kind==='cut'?46:kind==='fan'?52:33
+ let near=width,reach=v
+ for(let j=1;j<=60;j++){
+   const value=v+(1-v)*j/60
+   const q=alongPath(path,value),d=dist(p,q)
+   if(d<=near){near=d;reach=value}
+ }
+ const end=path[path.length-1]
+ if(kind==='join'){
+   const direction=(p[0]-at[0])*hx+(p[1]-at[1])*hy
+   if(direction>0&&Math.abs((p[0]-at[0])*hy-(p[1]-at[1])*hx)<width)
+      reach=Math.max(reach,v+direction/dist(path[0],end))
+ }
+ if(reach>v){
+   if(reach>.88&&dist(p,end)<(i===4?32:23))reach=1
+   stepTo(u,reach)
+ }else if(near===width){note('抬手后，从光点处接着做')}
+ if(kind==='fan'&&task().k!==u.k){
+   drag.offset=[cl(pt[0]-end[0],-38,38),cl(pt[1]-end[1],-42,42)]
+ }
+}
+function readGrip(x,y){
+ tool.x=x;tool.y=y
+ if(Math.hypot(x,y)<.24)tool.wait=false
+}
+function updateAction(dt){
+ const u=task(),{v,kind,i}=u,gyro=input==='tilt'
+ if(gyro&&(!ready||!tilt.fresh||tool.wait))return
+ if(!gyro&&(!drag?.ok||drag.spent))return
+ if(t<tool.pause)return
+ const {x,y}=tool
+ const radius=Math.hypot(x,y)
+ if(kind==='press'){
+   const ok=gyro?radius>.35:dist(drag.where,u.at)<61
+   if(ok)stepTo(u,v+dt/(i===0?.68:.85))
+ }else if(kind==='fire'){
+   if(gyro)tool.fire=cl(x*150,-134,134)
+   if(Math.abs(tool.fire-fireGoal(v))<27)stepTo(u,v+dt/3.9)
+ }else if(gyro){
+   if(kind==='stamp'){
+     if(Math.abs(y)>.41&&Math.abs(y)>Math.abs(x)*.75)stepTo(u,1)
+   }else if(kind==='turn'){
+     turn(u,x,y,.25)
+   }else if(radius>.27){
+     const [hx,hy]=heading(u),along=(hx*x+hy*y)/radius
+     if(along>.30){
+       const duration={trace:.77,join:.56,fan:.52,cut:1.04}[kind]
+       stepTo(u,v+dt/duration*cl((along+.22)*radius*1.8,.48,1.10))
+     }
+   }
+ }
+};
+// Thin gold in-picture marks use the same geometry as the gesture recognizers.
+function paintGuide(){
+ const u=task(),{kind,at,path:route,v,k,i}=u
+ const x=at[0],y=at[1],gold='#ffdf91',ivory='#fff4c7',umber='#44200f',gyro=input==='tilt'
+ const beat=.5+.5*cos(4*t)
+ const trace=(pts,width=1.55)=>{
+   if(pts.length<2)return
+   c.save();c.setLineDash([5,4.5]);line(pts,'#3c1c12b0',width+2.2);line(pts,ivory,width);c.restore()
+ }
+ const ring=(x,y,r=15,f=0)=>{
+    glow(x,y,r*2,'#ffce6f7e');circle(x,y,r,umber+'af',3.7);circle(x,y,r,ivory,1.5)
+    if(f>0){
+      c.beginPath();c.arc(x,y,r+4,-Math.PI/2,-Math.PI/2+tau*f)
+      c.strokeStyle=gold;c.lineWidth=3;c.stroke()
+    }
+ }
+ function dot(x,y,s=1){
+    glow(x,y,22*s,'#ffd07ecc')
+    circle(x,y,(5+.8*beat)*s,'#633518',2.3);circle(x,y,(5+.8*beat)*s,ivory)
+    circle(x,y,2.7*s,'#e39c38')
+ }
+ function arrow(x,y,a,s=1){
+   local(x,y,s,a,()=>{
+     const pts=[[-6,-6],[0,0],[-6,6]]
+     line(pts,'#462612ad',4.4);line(pts,ivory,2.25)
+   })
+ }
+ c.save()
+ if(kind==='press'){
+   ring(x,y,19+3*beat,v)
+   dot(x,y,1.05)
+   if(v>0){c.globalAlpha=.6;circle(x,y,14*v,'#fff0a5')}
+ }else if(kind==='stamp'){
+    ring(x,y-23,25+beat*2)
+    dot(x,y-23,.87)
+ }else if(kind==='turn'){
+    const b=route[0]
+    if(!gyro&&!tool.dip){
+      ring(b[0],b[1],18+beat*2)
+      arrow(b[0],b[1]-24-5*beat,Math.PI*.5)
+    }else{
+      const angle=tool.angle??(-Math.PI*.5+v*tau)
+      const point=a=>[turnCenter[0]+90*cos(a),turnCenter[1]+78*sin(a)]
+      const pts=Array.from({length:81},(_,j)=>point(j*tau/80))
+      trace(pts)
+      const [bx,by]=point(angle)
+      if(v>0){
+        const arc=Array.from({length:51},(_,j)=>point(angle-tool.sign*(1-j/50)*tau*v))
+        line(arc,'#5c2f18aa',5);line(arc,['#ffe0bc','#ffc646','#adf19c','#fffae3'][k],2.7)
+      }
+      const dir=angle+tool.sign*.67,[ax,ay]=point(dir)
+      arrow(ax,ay,dir+tool.sign*Math.PI/2,1.25)
+      brush(bx,by,cl(-.95+.45*sin(angle),-1.4,-.47),['#ead6bb','#ecad46','#90bb6b','#fff4cd'][k]);dot(bx,by)
+    }
+ }else if(kind==='fire'){
+    const fx=tool.fire,ok=Math.abs(x-fx)<27
+    line([[-136,y],[136,y]],'#351807bd',6)
+    line([[-136,y],[136,y]],'#ecc993',1.25)
+    for(let n=-4;n<5;n++)line([[n*33,y-4],[n*33,y+4]],ivory,1.1)
+    ring(x,y,25+beat*1.2)
+    if(!ok)arrow((x+fx)/2,y,x>fx?0:Math.PI,1.25)
+    local(fx,y,1,0,()=>{
+      glow(0,0,33,ok?'#ffdc85ee':'#ff9b45a6')
+      path('M0 12 C-14 11 -16 -3 -6 -10 Q-7 -3 -3 -4 Q4 -11 0 -20 Q17 -8 11 6 Q8 12 0 12','#ea692b',ivory,1.8)
+      path('M-1 10 Q-7 7 -3 1 L1 -6 Q11 6 -1 10',ivory)
+    })
+ }else{
+    const end=route[route.length-1],rem=dist(at,end)
+    const rest=[at,...route.slice(Math.floor(v*(route.length-1))+1)]
+    trace(rest)
+    const [hx,hy]=heading(u)
+    if(kind==='join'){
+       ring(...end,12+beat)
+       if(rem>21)arrow(x+hx*rem*.53,y+hy*rem*.53,Math.atan2(hy,hx),.76)
+    }else{
+       const current=alongPath(route,v+(.28+.44*((t*.74)%1))*(1-v))
+       const q=alongPath(route,Math.min(1,v+(.33+.44*((t*.74)%1))*(1-v)))
+       if(rem>18)arrow(...current,Math.atan2(q[1]-current[1],q[0]-current[0]),kind==='trace'?.85:1.15)
+       if(kind==='fan'){
+         local(x,y,.78,(x/107)*.68,()=>{
+           path('M0 0 L-28 -31 Q-4 -54 28 -31Z','#d7a35e',umber,1.8)
+           for(let a=-2;a<=2;a++)line([[0,0],[a*12,-40+Math.abs(a)*4]],'#815121',1.25)
+           line([[0,-5],[0,19]],'#ffdd9c',4)
+         })
+       }
+    }
+    dot(x,y,1.15)
+    if(kind!=='join'||rem>18)circle(x,y,10+2*beat,ivory,1.1)
+ }
+ if(gyro&&!tool.wait&&ready&&!['turn','fire'].includes(kind)){
+    const dx=tool.x*22,dy=tool.y*22
+    if(Math.hypot(dx,dy)>4){
+      line([[x,y],[x+dx,y+dy]],'#fff2c4cc',2)
+      circle(x+dx,y+dy,3.2,gold)
+    }
+ }
+ c.restore()
+};
 'use strict'
 const $=id=>document.getElementById(id),frame=$('frame'),stage=$('stage'),c=stage.getContext('2d',{alpha:false})
 const mobile=document.documentElement.className==='phone',W=mobile?720:1280
@@ -1374,13 +1427,13 @@ function unpack(data){
 function asset(path){
  if(!embedded)return new URL(path,site).href
  if(!files.has(path)){
-  const type={json:'application/json',webp:'image/webp',mp3:'audio/mpeg',js:'text/javascript',task:'application/octet-stream',gz:'application/gzip'}[path.split('.').pop()]
+  const type={json:'application/json',webp:'image/webp',mp3:'audio/mpeg'}[path.split('.').pop()]
   files.set(path,URL.createObjectURL(new Blob([unpack(PACKED[path])],{type})))
  }
  return files.get(path)
 }
 let H=720,X=W/2,Y=360,ratio=1,last=0,t=0,age=0,mode='intro',group=0,step=0,progress=0,target=0,hitAt=-3,finish=-1,epoch=0
-let gain=0,changed=-10,loaded=false,input=mobile?'touch':'click',sample=null,drag=null,ready=false,hold=0,lockUntil=0
+let gain=0,changed=-10,loaded=false,input=mobile?'touch':'click',drag=null,ready=false,hold=0,lockUntil=0
 let noticeTimer=0,hiddenMusic=false
 const manual=mobile?'touch':'click',prev=document.createElement('canvas'),centers=[236,640,1044]
 const durations=[8.15,8.4,9.15]
@@ -1393,7 +1446,7 @@ function resize(){
  Y=H/2;ratio=cl(window.devicePixelRatio*r.width/W,mobile?1:1.1,mobile?1.16:1.65)
  const w=Math.round(W*ratio),h=Math.round(H*ratio)
  if(stage.width!==w||stage.height!==h){
-  stage.width=w;stage.height=h;prev.width=w;prev.height=h;changed=-5;drag=sample=null
+  stage.width=w;stage.height=h;prev.width=w;prev.height=h;changed=-5;resetInput()
   if(loaded)draw()
  }
 }
@@ -1414,7 +1467,7 @@ function notify(msg,seconds=2.1){
  $('statusNote').hidden=!msg;$('statusNote').textContent=msg
  if(seconds)noticeTimer=setTimeout(()=>$('statusNote').hidden=true,1000*seconds)
 }
-function resetInput(){drag=sample=null;hold=0}
+function resetInput(){drag=null;hold=0;resetAction()}
 function enter(m,g=group,k=0){
  prev.getContext('2d').drawImage(stage,0,0)
  changed=t;age=0;mode=m;group=g;step=k;epoch++
@@ -1422,7 +1475,7 @@ function enter(m,g=group,k=0){
  frame.dataset.scene=m
  if(m==='intro'){queuedStart=false;gain=0;lockUntil=t+.52}
  if(m==='return'){choose(manual);gain=0}
- const label=m==='intro'?'点按开卷':m==='story'?story[g].name:m==='work'?fact().title+'。'+fact().note:'一壶盛山河，一器藏千年'
+ const label=m==='intro'?'点按开卷':m==='story'?story[g].name:m==='work'?fact().title+'。'+fact().note+how():'一壶盛山河，一器藏千年'
  $('announce').textContent=label;stage.setAttribute('aria-label',label)
 }
 function restart(){
@@ -1431,66 +1484,32 @@ function restart(){
 function press(){
  if(busy())return
  if(mode==='intro'){if(startReady)enter('story',0);else queuedStart=true}
- else if(mode==='work')advance(1/fact().taps)
-}
-function advance(delta){
- if(mode!=='work'||finish>=0||target===1||delta<=0)return
- target=cl(target+delta)
- if(target>.99999)target=1
- hitAt=t
-}
-function motion(kind,x,y){
- if(document.hidden||busy()||mode!=='work')return
- const now=performance.now()
- if(!sample||sample.kind!==kind||now-sample.time>(kind==='hand'?780:480)){
-    sample={kind,x,y,time:now};return
- }
- sample.time=now
- const a=x-sample.x,b=y-sample.y,dead=kind==='hand'?.092:kind==='tilt'?.105:.039,dist=Math.hypot(a,b)
- if(dist<=dead)return
- const ratio=(dist-dead)/dist
- sample.x+=a*ratio;sample.y+=b*ratio
- const along=fact().axis==='x'?Math.hypot(a,.68*b):Math.hypot(.68*a,b)
- if(dist-dead>.007)advance(Math.min(1.62,along*ratio)/(1.03*fact().taps))
 }
 function inputUI(){
- for(const [id,key] of [['cam','hand'],['sense','tilt'],['finger',manual]])$(id).setAttribute('aria-pressed',String(key===input))
+ for(const [id,key] of [['sense','tilt'],['finger',manual]])$(id).setAttribute('aria-pressed',String(key===input))
  $('calibrate').hidden=input!=='tilt'
 }
-const desk=makeHands($('preview'),(u,v,tracked,linger)=>{
- if(!tracked){if(sample?.kind==='hand')sample=null;return}
- if(document.hidden||drag||input!=='hand')return
- if(mode==='intro'&&linger&&!busy())press()
- else if(mode==='work')motion('hand',u,v)
-},(state,message)=>{
- if(input!=='hand')return
- if(state==='error'){choose(manual);notify(message,4)}
- else if(state==='track'||state==='seek'||state==='loading')notify('')
- else notify(message,5)
-})
 const tilt=mobile?makeTilt((x,y)=>{
  if(input!=='tilt'||drag||!ready||document.hidden)return
  if(mode==='intro'&&!busy()){
    if(Math.hypot(x,y)>.48){if(!hold)hold=t;else if(t-hold>.09)press()}else hold=0
- }else if(mode==='work')motion('tilt',x,y)
+ }else if(mode==='work') readGrip(x,y)
 },(state,msg)=>{
  if(input!=='tilt')return
  ready=state==='ready'
  if(!ready)resetInput()
- if(state==='error'){choose(manual);notify(msg+'，可继续触控',4)}
- else if(state==='lost'){choose(manual);notify('未收到感应数据，已切回触控。请检查浏览器运动权限。',4)}
- else notify(ready?'校准完成，轻摆手机':msg,ready?1.25:4)
+ if(state==='error'){choose(manual);notify(msg+'，可继续触屏',4)}
+ else if(state==='lost'){choose(manual);notify('未收到感应数据，已切回触屏。请检查浏览器运动权限。',4)}
+ else notify(ready?(mode==='work'?'校准完成，按画面提示操作':'校准完成，轻摆手机'):msg,ready?1.25:4)
 }):null
 function choose(key){
  if(key==='tilt'&&!mobile)return
- input=key;ready=false;desk.stop();tilt?.stop()
+ input=key;ready=false;tilt?.stop()
  resetInput();inputUI();notify('')
- if(key==='hand')desk.start()
- else if(key==='tilt')tilt.start()
+ if(key==='tilt')tilt.start()
 }
 $('sense').onclick=()=>choose('tilt')
 $('calibrate').onclick=()=>choose('tilt')
-$('cam').onclick=()=>choose(input==='hand'?manual:'hand')
 $('finger').onclick=()=>choose(manual)
 $('home').onclick=restart
 $('sound').onclick=sound
@@ -1504,29 +1523,27 @@ function position(e){
 }
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||busy()||drag)return
+ if(mode==='work'&&input==='tilt'){notify('用手机倾斜控制，或先切换到触屏',1.4);return}
  const [x,y]=position(e)
- if(!mobile&&mode==='work'&&y>145&&y<508){
-   const k=centers.findIndex(a=>Math.abs(x-a)<191)
-   if(k>=0&&k!==step){notify(k<step?'这一项已完成':'请先完成「'+fact().title+'」',1.3);return}
- }
- stage.setPointerCapture(e.pointerId)
- drag={x,y,id:e.pointerId,epoch,moved:false};sample=null;motion(manual,0,0)
+ try{stage.setPointerCapture(e.pointerId)}catch{}
+ drag={x,y,id:e.pointerId,epoch,moved:false}
+ if(mode==='work')fingerStart(toPanel(x,y))
 }
 function pointerMove(e){
- if(!drag||e.pointerId!==drag.id)return
- const [x,y]=position(e),a=x-drag.x,b=y-drag.y
- if(Math.hypot(a,b)>(mobile?16:8))drag.moved=true
- const length=mobile?148:130
- if(drag.moved)motion(manual,a/length,b/length)
+ if(!drag||e.pointerId!==drag.id||drag.epoch!==epoch)return
+ const [x,y]=position(e)
+ if(Math.hypot(x-drag.x,y-drag.y)>16)drag.moved=true
+ if(mode==='work'&&!busy())fingerMove(toPanel(x,y))
 }
 stage.onpointermove=pointerMove
 stage.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return
  pointerMove(e)
- const click=!drag.moved&&drag.epoch===epoch
- resetInput();if(click)press()
+ const click=mode==='intro'&&!drag.moved&&drag.epoch===epoch
+ drag=null
+ if(click)press()
 }
-stage.onlostpointercapture=stage.onpointercancel=e=>{if(drag?.id===e.pointerId)resetInput()}
+stage.onlostpointercapture=stage.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null}
 window.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.code==='Space'||e.key==='Enter'){
@@ -1539,7 +1556,6 @@ window.addEventListener('keydown',e=>{
 })
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-   if(input==='hand'&&desk.state!=='ask')choose(manual)
    hiddenMusic=!music.paused;music.pause();resetInput()
  }else{
    if(input==='tilt')tilt.reset()
@@ -1554,13 +1570,14 @@ function tick(dt){
  if(mode==='story'){
    if(age>=durations[group])enter('work')
  }else if(mode==='work'){
+   if(!busy()&&target<1)updateAction(dt)
    progress=mix(progress,target,1-Math.exp(-dt*17))
    if(target-progress<.001)progress=target
    if(progress===1&&finish<0)finish=t
    if(finish>=0&&t-finish>.76){
      if(step<2){
        step++;age=progress=target=0;finish=-1;epoch++;resetInput();hitAt=-10
-       $('announce').textContent=fact().title+'。'+fact().note;stage.setAttribute('aria-label',$('announce').textContent)
+       $('announce').textContent=fact().title+'。'+fact().note+how();stage.setAttribute('aria-label',$('announce').textContent)
      }else if(group<2)enter('story',group+1)
      else enter('return')
    }
@@ -1584,6 +1601,11 @@ function loop(now){
  requestAnimationFrame(loop)
 }
 
+;
+function beforeLimit(job,ms,tag){
+ let timer
+ return Promise.race([job,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(tag)),ms)})]).finally(()=>clearTimeout(timer))
+}
 function decode(src){
  return new Promise((resolve,reject)=>{
    const f=new Image();f.onload=()=>resolve(f);f.onerror=()=>reject(Error('image'));f.src=src
@@ -1613,7 +1635,6 @@ async function background(){
  const queue=['bank','mould',1,2,'carve','scene2',0]
  for(let j=0;j<2;j++)(async()=>{
    while(queue.length){
-    if(desk.active&&desk.state==='loading'){await new Promise(r=>setTimeout(r,280));continue}
     await enhance(queue.shift())
    }
  })()
@@ -1648,5 +1669,6 @@ async function setup(){
  }
  window.addEventListener('online',background)
 }
+
 setup().catch(e=>{console.error(e);if(!startReady){$('load').hidden=false;$('loadNote').textContent='载入中断，请点此重试或用系统浏览器打开';$('load').onclick=()=>location.reload()}})
 </script></body></html>
