@@ -1,0 +1,8 @@
+MediaPipe Hand Landmarker (Google LLC and contributors), Apache License 2.0.
+Source supplied with V9.1, hand.task, float16 v1.
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+Modified for this edition: only hand_detector.tflite is used. The filters
+were quantized to 8 bits per output channel and the graph was compiled
+into two standalone WebAssembly variants. No camera frames leave the device.
+Palm decoding follows the parameters of the MediaPipe palm detection graph:
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/palm_detection/palm_detection_cpu.pbtxt
